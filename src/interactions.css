@@ -1,0 +1,163 @@
+:root {
+  --ui-fast: 145ms;
+  --ui-card: 240ms;
+  --ui-ease: cubic-bezier(.2, .72, .26, 1);
+  --ui-brass: #b3763f;
+  --ui-shadow: 0 12px 26px #17291d1c, 0 2px 5px #17291d13;
+}
+.site-full :where(a, button, summary):focus-visible {
+  outline: 2px solid #815013;
+  outline-offset: 4px;
+}
+.tone-dark :where(a, button, summary):focus-visible,
+.site-footer :where(a, button, summary):focus-visible {
+  outline-color: var(--apricot);
+}
+.tone-dark .evidence-figure :where(a, button, summary):focus-visible { outline-color: #815013; }
+
+.site-full :where(.button, .small-button, .map-pin, .figure-tabs button, .date-controls button, .process-steps button, .case-controls button, .replay-steps button) {
+  transition: background-color var(--ui-fast) var(--ui-ease), color var(--ui-fast) var(--ui-ease), border-color var(--ui-fast) var(--ui-ease), box-shadow var(--ui-fast) var(--ui-ease), translate var(--ui-fast) var(--ui-ease);
+}
+.site-full .text-button, .site-full .case-figure-body a { text-underline-offset: 4px; }
+.site-full .text-button > svg, .site-full .case-figure-body a > svg {
+  transition: translate var(--ui-fast) var(--ui-ease);
+}
+.site-full .site-topbar .navigation > a, .site-menu > summary, .footer-main nav a, .footer-bottom a {
+  transition: color var(--ui-fast) var(--ui-ease), background-color var(--ui-fast) var(--ui-ease);
+}
+.site-menu > summary .disclosure-caret, .faq-list summary .disclosure-caret { transition: rotate var(--ui-fast) var(--ui-ease); }
+.site-menu[open] > summary .disclosure-caret, .faq-list details[open] summary .disclosure-caret { transform: none; rotate: 180deg; }
+.site-menu:not([open]) > summary .disclosure-caret { rotate: 0deg; }
+
+.offer-card, .scenario-rail > article, .pricing-card, .reference-grid > article, .contact-links > a {
+  position: relative;
+  transition: border-color var(--ui-card) var(--ui-ease), box-shadow var(--ui-card) var(--ui-ease), translate var(--ui-card) var(--ui-ease);
+}
+.offer-card a::after, .scenario-rail article a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.offer-card .offer-visual, .scenario-rail article > img { transition: filter var(--ui-card) var(--ui-ease); }
+.offer-card:focus-within, .scenario-rail > article:focus-within, .pricing-card:focus-within,
+.reference-grid > article:focus-within, .contact-links > a:focus-visible {
+  border-color: var(--ui-brass);
+  box-shadow: var(--ui-shadow);
+}
+.faq-list summary { transition: color var(--ui-fast) var(--ui-ease); }
+
+@media (hover: hover) and (pointer: fine) {
+  .offer-card:hover, .scenario-rail > article:hover, .pricing-card:hover,
+  .reference-grid > article:hover, .contact-links > a:hover {
+    border-color: var(--ui-brass);
+    box-shadow: var(--ui-shadow);
+  }
+  .site-full .site-topbar .navigation > a:hover, .site-menu > summary:hover, .faq-list summary:hover { color: #426447; }
+  .footer-main nav a:hover, .footer-bottom a:hover { color: var(--apricot); }
+  .site-full .case-figure-body a:hover { text-decoration: underline; }
+  .site-full :where(.small-button, .map-pin, .case-controls button, .replay-steps button):not(:disabled):hover,
+  .site-full .figure-tabs button:not(:disabled):hover {
+    box-shadow: inset 0 0 0 1px #57765b65;
+  }
+  .site-full .process-steps button:hover { box-shadow: inset 0 -2px 0 var(--ui-brass); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .offer-card:hover, .scenario-rail > article:hover, .pricing-card:hover,
+  .reference-grid > article:hover, .contact-links > a:hover {
+    /* Keep hover lift separate when GSAP normalizes inline translate on entry. */
+    translate: 0 -3px !important;
+  }
+  .offer-card:hover .offer-visual, .scenario-rail article:hover > img { filter: saturate(1.1); }
+  .site-full .text-button:hover > svg:last-child, .site-full .case-figure-body a:hover > svg { translate: 3px 0; }
+  .site-full .map-pin:not(:disabled):hover { translate: 0 -2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-full *, .site-full *::before, .site-full *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+.site-footer, .workbench-panel { overflow: clip; }
+.site-full [data-cinematic]:focus-within { opacity: 1 !important; }
+
+.site-full .button {
+  position: relative;
+  isolation: isolate;
+  min-height: 48px;
+  gap: 10px;
+  padding: 7px 13px 7px 8px;
+  border-radius: 7px;
+  font-weight: 730;
+  letter-spacing: -.012em;
+  line-height: 1.2;
+}
+.site-full .button > span { min-width: 0; }
+.site-full .button .button-leading {
+  box-sizing: content-box;
+  width: 16px;
+  height: 16px;
+  padding: 6px;
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: 4px;
+}
+.site-full .button .button-direction {
+  margin-inline-start: 4px;
+  opacity: .85;
+  transition: translate var(--ui-fast) var(--ui-ease), opacity var(--ui-fast);
+}
+.site-full .button.solid {
+  background: #233728;
+  border-color: #233728;
+  color: #fbf7e9;
+  box-shadow: inset 0 1px 0 #f9ebc42b, 0 2px 3px #17291d21;
+}
+.site-full .tone-dark .button.solid {
+  background: var(--matcha);
+  border-color: var(--matcha);
+  color: var(--ink);
+}
+.site-full .sign-in form .button.solid { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+.site-full .button.outline { background: #f7f3e955; border-color: #2b483975; }
+.site-full .tone-dark .button.outline { background: #20342445; border-color: #f7f3e9a5; }
+.site-full .button:active:not(:disabled) { box-shadow: inset 0 1px 4px #17291d45; }
+.site-full .button.solid:disabled {
+  background: #e3eadb;
+  color: #34483a;
+  border-color: #7384756e;
+  box-shadow: none;
+}
+.site-full .small-button { border-radius: 6px; }
+.site-full :is(.date-controls, .case-controls, .replay-steps) button { border-radius: 5px; }
+.site-full .figure-tabs button[aria-pressed="true"] { box-shadow: inset 0 -2px 0 #597452; }
+
+@media (hover: hover) and (pointer: fine) {
+  .site-full .button.solid:not(:disabled):hover { background: #385642; border-color: #385642; box-shadow: var(--ui-shadow); }
+  .site-full .tone-dark .button.solid:not(:disabled):hover { background: #ecedc4; border-color: #ecedc4; color: var(--ink); }
+  .site-full .sign-in form .button.solid:not(:disabled):hover { background: #385642; border-color: #385642; color: var(--cream); }
+  .site-full .button.outline:hover { background: #f7f3e9; border-color: #956136; }
+  .site-full .tone-dark .button.outline:hover { background: #42604a; border-color: var(--apricot); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .site-full .button:not(:disabled):hover { translate: 0 -1px; }
+  .site-full .button:not(:disabled):active { translate: 0 1px; }
+  .site-full .button:not(:disabled):hover .button-direction { translate: 3px 0; opacity: 1; }
+}
+@media (max-width: 800px) {
+  .site-full .site-topbar .header-cta { gap: 5px; min-height: 39px; padding: 4px 7px; font-size: 10.5px; }
+  .site-full .site-topbar .header-cta .button-leading { padding: 4px; width: 13px; height: 13px; }
+}
+
+.site-full .brand-wordmark img {
+  display: block;
+  flex: 0 1 auto;
+  width: clamp(145px, 14vw, 186px);
+  height: auto;
+}
+.site-footer .brand-wordmark img { width: min(175px, 100%); }
+@media (max-width: 800px) {
+  .site-full .site-topbar .brand-wordmark img { width: clamp(108px, 32vw, 146px); }
+}
+@media (max-width: 355px) {
+  .site-full .site-topbar .brand-wordmark img { width: min(32vw, 121px); }
+  .site-full .site-topbar { gap: 6px; padding-inline: 12px; }
+}

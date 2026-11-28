@@ -1,0 +1,47 @@
+{
+  "demo_label": "DEMO · SIMULATED DATA",
+  "export_id": "LT-DEMO-2026-11-18",
+  "export_status": "Example exported",
+  "exported_at": "2026-11-18T15:30:00Z",
+  "property": "Alder Ferry Commons",
+  "rent_adjustment": false,
+  "tenant_notification": false,
+  "cases": [
+    {
+      "demo_label": "DEMO · SIMULATED DATA",
+      "record_id": "LT-001",
+      "lease": "AFC-L017",
+      "tenant": "North Pier Books",
+      "source_references": [
+        {"id": "AFC-L017", "date": "2022-03-18", "version": "Original signed lease", "section": "12.4", "page": 19, "excerpt": "Original named anchor condition and 60 consecutive calendar days."},
+        {"id": "AFC-L017-A02", "date": "2026-06-15", "version": "Signed amendment 02", "section": "2", "page": 2, "excerpt": "30 consecutive calendar days from cessation of trading. A qualifying replacement trades to the public as a general merchandise retailer in Anchor A across at least 40,000 sq ft."},
+        {"id": "AFC-E-0903", "date": "2026-09-03", "version": "Verified closure", "excerpt": "Riverside Mercantile stopped public trading in Anchor A."},
+        {"id": "AFC-E-1021", "date": "2026-10-21", "version": "Verified opening", "excerpt": "Juniper House Market opened for public general merchandise trading in Anchor A."},
+        {"id": "AFC-S-004", "date": "2026-10-08", "version": "Signed premises schedule", "page": 1, "excerpt": "Anchor A premises total 48,000 sq ft."}
+      ],
+      "proposed_finding": "Review the period after the 30-day amended window and before qualifying replacement trading began.",
+      "review_period": {"start_inclusive": "2026-10-03", "end_inclusive": "2026-10-20", "days": 18},
+      "unresolved_gap": null,
+      "assigned_reviewer": {"name": "Mara Rowe", "role": "Fictional landlord counsel"},
+      "reviewed_decision": {"status": "Review period approved", "scope": "Period only", "event": "Approved", "timestamp": "2026-11-18T15:20:00Z", "rationale": "Signed amendment and verified operating events support the illustrated period."},
+      "export_status": "Example exported"
+    },
+    {
+      "demo_label": "DEMO · SIMULATED DATA",
+      "record_id": "LT-002",
+      "lease": "AFC-L041",
+      "tenant": "Riverglass Apothecary",
+      "source_references": [
+        {"id": "AFC-L041", "date": "2023-08-09", "version": "Signed lease", "section": "9.2", "page": 14, "excerpt": "Requirement: 75% of eligible inline leasable area trading to the public."},
+        {"id": "AFC-R-101", "date": "2026-10-20", "version": "Occupancy roll v3", "excerpt": "71% confirmed trading throughout the window. B-14 contributes five percentage points if confirmed."},
+        {"id": "AFC-E-1014", "date": "2026-10-14", "version": "Unit observation", "excerpt": "Conflicting B-14 occupancy entries. Actual trading dates unverified."}
+      ],
+      "proposed_finding": "Possible threshold shortfall; evidence incomplete.",
+      "review_period": {"start_inclusive": "2026-10-01", "end_inclusive": "2026-10-20", "status": "Evidence review window"},
+      "unresolved_gap": {"question": "Was B-14 trading to the public throughout the review window?", "evidence_owner": "Fictional center operations", "confirmed_pct": 71, "if_unit_confirmed_pct": 76, "threshold_pct": 75},
+      "assigned_reviewer": {"name": "Mara Rowe", "role": "Fictional landlord counsel"},
+      "reviewed_decision": {"status": "Open", "event": "Routed to simulated counsel", "timestamp": "2026-11-18T15:26:00Z", "rationale": "Threshold assessment depends on unverified B-14 trading dates."},
+      "export_status": "Example exported"
+    }
+  ]
+}
