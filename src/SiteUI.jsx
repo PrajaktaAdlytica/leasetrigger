@@ -1,3 +1,4 @@
+import { CompanyDetails } from './Company';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, CaretDown, Check, FileText, List, MapPin, ShieldCheck, X } from '@phosphor-icons/react';
 import gsap from 'gsap';
@@ -83,11 +84,11 @@ export function SiteFooter() {
   const groups = [
     ['Platform', [{ label: 'Platform overview', href: '/platform' }, ...products.map((product) => ({ label: product.name, href: productUrl(product) }))]],
     ['Evaluate', [{ label: 'Fictional walkthrough', href: '/demo' }, { label: 'Simulated buyer account', href: '/demo/buyer' }, { label: 'Use cases', href: '/use-cases' }, { label: 'Pricing', href: '/pricing' }, pilot]],
-    ['Resources', resources],
+    ['Resources', [{ href: '/news', label: 'News' }, ...resources]],
     ['Company', [{ label: 'About', href: '/about' }, { label: 'Contact', href: '/contact' }, { label: 'Sign in', href: '/sign-in' }, { label: 'Privacy', href: '/privacy' }, { label: 'Terms', href: '/terms' }]],
   ];
   return <footer ref={footer} className="site-footer">
-    <div className="footer-main"><div className="footer-brand" data-cinematic="left"><a href="/" aria-label="LeaseTrigger home"><Brand reverse /></a><p>LeaseTrigger helps retail landlords review the lease implications of verified occupancy changes.</p><span>Concept preview · Fictional records</span></div>
+    <div className="footer-main"><div className="footer-brand" data-cinematic="left"><a href="/" aria-label="LeaseTrigger home"><Brand reverse /></a><p>LeaseTrigger helps retail landlords review the lease implications of verified occupancy changes.</p><span>Concept preview · Fictional records</span><CompanyDetails /></div>
       {groups.map(([group, links], index) => <nav key={group} aria-label={group} data-cinematic={index % 2 ? 'right' : 'left'}><h2><Icon group={group} size={19} />{group}</h2>{links.map(({ href, label }) => <a href={href} key={href} onClick={href === '/pilot' ? () => track('pilot_cta_click', { surface: 'footer' }) : undefined}><Icon route={href} size={16} />{label}</a>)}</nav>)}</div>
     <div className="footer-bottom"><span>© 2026 LeaseTrigger</span><a href="#main"><Icon name="up" /> Back to top</a></div>
   </footer>;
@@ -188,8 +189,8 @@ export function Section({ id, kicker, title, text, tone = 'paper', visual, actio
 }
 
 const terms = [
-  { label: 'Original signed lease', id: 'AFC-L017 · §12.4, p. 19', date: 'Mar 18, 2022', window: '60 days', condition: 'Named anchor · Riverside Mercantile' },
-  { label: 'Signed amendment', id: 'AFC-L017-A02 · §2, p. 2', date: 'Jun 15, 2026', window: '30 days', condition: 'Qualifying replacement · 40,000 sq ft minimum' },
+  { label: 'Original signed lease', id: 'AFC-L017 · §12.4, p. 19', date: '18 March 2022', window: '60 days', condition: 'Named anchor · Riverside Mercantile' },
+  { label: 'Signed amendment', id: 'AFC-L017-A02 · §2, p. 2', date: '15 June 2026', window: '30 days', condition: 'Qualifying replacement · 40,000 sq ft minimum' },
 ];
 
 export function TermsFigure({ image, compact = false, both = false }) {
@@ -207,9 +208,9 @@ export function TermsFigure({ image, compact = false, both = false }) {
 }
 
 const eventList = [
-  ['Sep 3, 2026', 'Anchor A closes', 'AFC-E-0903', 'Center operations confirmed the closure.'],
-  ['Oct 21, 2026', 'Replacement opens', 'AFC-E-1021', 'Public trading verified in 48,000 sq ft.'],
-  ['Oct 14, 2026', 'B-14 · Needs verification', 'AFC-E-1014', 'Conflicting trading-date entries. Owner: center operations.'],
+  ['3 September 2026', 'Anchor A closes', 'AFC-E-0903', 'Center operations confirmed the closure.'],
+  ['21 October 2026', 'Replacement opens', 'AFC-E-1021', 'Public trading verified in 48,000 sq ft.'],
+  ['14 October 2026', 'B-14 · Needs verification', 'AFC-E-1014', 'Conflicting trading-date entries. Owner: center operations.'],
 ];
 
 export function FeedFigure({ image = 'plan.webp', compact = false, selected, onSelect }) {

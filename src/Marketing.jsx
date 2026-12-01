@@ -12,8 +12,8 @@ const sampleAction = { href: '/sample-record.json', label: 'Download example rec
 
 export function HomeProof() {
   const items = [
-    ['A verified event.', 'AFC-E-0903', 'Sep 3 · Anchor A closes', MapPin, 'blue'],
-    ['The signed clause.', 'AFC-L017-A02', 'Jun 15 · Current signed amendment', FileText, 'rose'],
+    ['A verified event.', 'AFC-E-0903', '3 Sep · Anchor A closes', MapPin, 'blue'],
+    ['The signed clause.', 'AFC-L017-A02', '15 Jun · Current signed amendment', FileText, 'rose'],
     ['A reviewable decision.', 'LT-001', 'Oct 3–20 · Proposed review period', ShieldCheck, 'matcha'],
   ];
   return <section className="proof-band tone-paper"><div className="proof-grid">{items.map(([title, code, info, Icon, tone], index) => <article className={`proof-item tone-${tone}`} key={code} data-reveal={index === 1 ? 'down' : index > 0 ? 'right' : 'left'}><Icon size={27} weight="duotone" aria-hidden /><span className="mono">{code}</span><h2>{title}</h2><p>{info}</p></article>)}</div>
@@ -163,7 +163,7 @@ export function HomeFeedback() {
 export function PricingCards() {
   return <div className="pricing-grid">
     <article className="pricing-card tone-matcha" data-reveal="left"><span className="mono">First paid engagement</span><h3><Icon name="pilot" size={25} weight="duotone" />Paid Co-Tenancy Impact evaluation</h3><strong data-cinematic="left">Quoted by scope</strong><p>One portfolio, proposed 20-event replay, baseline comparison and joint review.</p><ButtonLink href="/pilot" label="Request a scoped quote" surface="pricing" /></article>
-    <article className="pricing-card tone-blue" data-reveal="right"><span className="mono">Annual pricing hypothesis</span><h3><Icon name="pricing" size={25} weight="duotone" />Proposed landlord license</h3><strong data-cinematic="right">$60,000<small> / year</small></strong><p>Actual quote based on centers, active leases, module coverage and implementation scope.</p><ButtonLink href="/pilot" label="Discuss annual scope" secondary surface="pricing" /></article>
+    <article className="pricing-card tone-blue" data-reveal="right"><span className="mono">Annual pricing hypothesis</span><h3><Icon name="pricing" size={25} weight="duotone" />Proposed landlord license</h3><strong data-cinematic="right">60 000 CZK<small> / year</small></strong><p>Actual quote based on centers, active leases, module coverage and implementation scope.</p><ButtonLink href="/pilot" label="Discuss annual scope" secondary surface="pricing" /></article>
   </div>;
 }
 export function HomePricing() {

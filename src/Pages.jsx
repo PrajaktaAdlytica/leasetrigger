@@ -1,3 +1,4 @@
+import { CompanyDetails } from './Company';
 import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, CalendarDots, FileText } from '@phosphor-icons/react';
 import { ActionButton, ButtonLink, Closing, FAQ, FeedFigure, PageHero, Section, TermsFigure, Visual } from './SiteUI';
@@ -26,7 +27,7 @@ export function DemoPage() {
       <div className="replay-layout">
         <div data-reveal="left"><FeedFigure image="aerial.webp" selected={event === -1 ? 0 : event} onSelect={replay} /></div>
         <div className="replay-steps" data-reveal="right">
-          {[['Sep 3, 2026', 'Replay verified closure', 'Riverside Mercantile stops trading. Two lease cases enter the review queue.'], ['Oct 21, 2026', 'Show verified replacement opening', 'Juniper House Market starts public trading. The 18-day review window remains in the timeline.'], ['Oct 14, 2026', 'Inspect B-14’s evidence gap', 'The conflicting operating entries still need verification.']].map(([date, label, description], index) => <button type="button" key={date} aria-pressed={event === index} onClick={() => replay(index)}><CalendarDots size={23} aria-hidden /><span><small>{date}</small><strong>{label}</strong><span>{description}</span></span></button>)}
+          {[['3 September 2026', 'Replay verified closure', 'Riverside Mercantile stops trading. Two lease cases enter the review queue.'], ['21 October 2026', 'Show verified replacement opening', 'Juniper House Market starts public trading. The 18-day review window remains in the timeline.'], ['14 October 2026', 'Inspect B-14’s evidence gap', 'The conflicting operating entries still need verification.']].map(([date, label, description], index) => <button type="button" key={date} aria-pressed={event === index} onClick={() => replay(index)}><CalendarDots size={23} aria-hidden /><span><small>{date}</small><strong>{label}</strong><span>{description}</span></span></button>)}
           <a href="#workbench" className="text-button">Compare the signed sources <ArrowRight size={16} aria-hidden /></a>
         </div>
       </div>
@@ -41,7 +42,7 @@ export function DemoPage() {
 }
 
 const buyerTabs = [
-  ['Evaluation scope', 'Proposed historical replay', [['Pilot module', 'Co-Tenancy Impact'], ['Portfolio scope', 'One portfolio · 20 historical events'], ['Pilot quote', 'Pending'], ['Annual license hypothesis', '$60,000'], ['Signed scope', 'Pending']]],
+  ['Evaluation scope', 'Proposed historical replay', [['Pilot module', 'Co-Tenancy Impact'], ['Portfolio scope', 'One portfolio · 20 historical events'], ['Pilot quote', 'Pending'], ['Annual license hypothesis', '60 000 CZK'], ['Signed scope', 'Pending']]],
   ['Data permission', 'Data permission pending', [['Data access', 'Written authorization pending'], ['Baseline workflow', 'Lease abstract, signed amendment PDFs, site occupancy log and counsel email'], ['Reviewer', 'Authorized landlord counsel to be named'], ['Renewal owner', 'To be confirmed by asset management']]],
   ['Activity', 'Simulated account activity', [['Nov 12, 2026', 'Baseline workflow recorded'], ['Nov 18, 2026', 'Draft evaluation scope reviewed'], ['Next action', 'Confirm who can sign the paid scope, name the reviewer and obtain data approval.']]],
 ];
@@ -62,7 +63,7 @@ export function BuyerPage() {
 }
 
 function ScopeCard({ dataAccess }) {
-  return <aside className="scope-card"><div className="scope-image" data-cinematic="left"><img src="/media/aerial.webp" alt="Fictional retail center used in the Co-Tenancy Impact example" data-drift /></div><div><span className="mono kicker">Proposed evaluation scope</span><h2>20 historical events.</h2><dl>{[['Portfolio', 'One retail portfolio'], ['Pilot quote', 'Pending · quoted by scope'], ['Annual license benchmark', '$60,000 proposed'], ['Data access', dataAccess || 'Not yet selected']].map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl></div></aside>;
+  return <aside className="scope-card"><div className="scope-image" data-cinematic="left"><img src="/media/aerial.webp" alt="Fictional retail center used in the Co-Tenancy Impact example" data-drift /></div><div><span className="mono kicker">Proposed evaluation scope</span><h2>20 historical events.</h2><dl>{[['Portfolio', 'One retail portfolio'], ['Pilot quote', 'Pending · quoted by scope'], ['Annual license benchmark', '60 000 CZK proposed'], ['Data access', dataAccess || 'Not yet selected']].map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl></div></aside>;
 }
 
 function Input({ name, label, type = 'text', required = true, options, autoComplete, onChange }) {
@@ -103,7 +104,7 @@ export function IntakePage({ mode }) {
   return <>
     <PageHero eyebrow={isPilot ? 'Paid evaluation' : isFeedback ? 'Walkthrough feedback' : 'Contact LeaseTrigger'} title={title} blurb={blurb} tone={isFeedback ? 'rose' : 'blue'} />
     <section className="intake-layout tone-paper">
-      <div data-reveal="left">{isPilot ? <ScopeCard dataAccess={dataAccess} /> : isFeedback ? <Visual type="gap" compact /> : <div className="contact-links">
+      <div data-reveal="left">{isPilot ? <ScopeCard dataAccess={dataAccess} /> : isFeedback ? <Visual type="gap" compact /> : <div className="contact-links"><CompanyDetails />
         {[['Portfolio evaluation', 'Scope a historical replay.', '/pilot'], ['Provider or adviser', 'Inspect a review record you can share.', '/resources/annotated-case'], ['Workspace access', 'See how the fictional example works.', '/demo']].map(([label, description, href]) => <a key={label} href={href}><strong><Icon route={href} />{label}</strong><span>{description}</span><ArrowUpRight size={20} /></a>)}</div>}</div>
       <form className="site-intake" onSubmit={submit} onChange={() => status && setStatus('')} data-reveal="right">
         <h2>{isPilot ? 'Evaluation intake' : isFeedback ? 'Walkthrough feedback' : 'Contact inquiry'}</h2><p>This is a local preview. Use sample information. Form entries stay in this browser until you leave the page or submit the preview.</p>

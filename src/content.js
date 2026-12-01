@@ -88,7 +88,7 @@ export const faq = [
   ['What records are needed?', 'Signed leases, signed amendments, verified closure or opening dates and occupancy evidence where the clause requires it. Name a data owner and reviewer before agreeing scope.'],
   ['Can this fit our existing lease software?', 'The evaluation starts with existing workflows and approved exports. Integration and delivery effort are scoped with the operator.'],
   ['Can I try it now?', 'Yes. The public walkthrough uses fictional records and is available without a login.'],
-  ['How much does it cost?', 'The paid replay is quoted separately. The proposed annual license benchmark is $60,000, scoped by centers and active leases.'],
+  ['How much does it cost?', 'The paid replay is quoted separately. The proposed annual license benchmark is 60 000 CZK, scoped by centers and active leases.'],
 ];
 
 export const scoreRows = [

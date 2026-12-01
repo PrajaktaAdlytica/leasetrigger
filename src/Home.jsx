@@ -17,16 +17,16 @@ import { Icon } from './Icons';
 gsap.registerPlugin(ScrollTrigger);
 
 const story = [
-  { title: 'Verify.', date: 'SEP 3, 2026', label: 'Anchor A closes', detail: 'Center operations verifies Riverside Mercantile stopped trading on Sep 3.', source: 'AFC-E-0903', position: '15%' },
-  { title: 'Compare.', date: 'JUN 15, 2026', label: 'The signed amendment controls', detail: 'The 60-day original condition gives way to a 30-day window and a qualifying-replacement test.', source: 'AFC-L017-A02', position: '41%' },
-  { title: 'Trace.', date: 'OCT 3–20, 2026', label: 'Identify the review window', detail: 'The replacement opened Oct 21 and met the revised condition. The proposed window spans 18 calendar days.', source: 'AFC-E-1021', position: '65%' },
+  { title: 'Verify.', date: '3 SEPTEMBER 2026', label: 'Anchor A closes', detail: 'Center operations verifies Riverside Mercantile stopped trading on Sep 3.', source: 'AFC-E-0903', position: '15%' },
+  { title: 'Compare.', date: '15 JUNE 2026', label: 'The signed amendment controls', detail: 'The 60-day original condition gives way to a 30-day window and a qualifying-replacement test.', source: 'AFC-L017-A02', position: '41%' },
+  { title: 'Trace.', date: '3–20 OCTOBER 2026', label: 'Identify the review window', detail: 'The replacement opened Oct 21 and met the revised condition. The proposed window spans 18 calendar days.', source: 'AFC-E-1021', position: '65%' },
   { title: 'Review.', date: 'TWO CASES', label: 'Keep uncertainty visible', detail: 'Counsel can approve the proposed period while B-14 stays open for missing trading dates.', source: 'LT-001 / LT-002', position: '89%' },
 ];
 
 const plates = [
-  { number: '01', image: 'closed.webp', label: 'The closure', source: 'AFC-E-0903', date: 'Sep 3, 2026', description: 'Operations verifies when Riverside Mercantile stopped trading.' },
-  { number: '02', image: 'plan.webp', label: 'The signed condition', source: 'AFC-L017-A02', date: 'Jun 15, 2026', description: 'The amendment defines how a replacement qualifies.' },
-  { number: '03', image: 'open.webp', label: 'The verified opening', source: 'AFC-E-1021', date: 'Oct 21, 2026', description: 'The qualifying successor begins trading to the public.' },
+  { number: '01', image: 'closed.webp', label: 'The closure', source: 'AFC-E-0903', date: '3 September 2026', description: 'Operations verifies when Riverside Mercantile stopped trading.' },
+  { number: '02', image: 'plan.webp', label: 'The signed condition', source: 'AFC-L017-A02', date: '15 June 2026', description: 'The amendment defines how a replacement qualifies.' },
+  { number: '03', image: 'open.webp', label: 'The verified opening', source: 'AFC-E-1021', date: '21 October 2026', description: 'The qualifying successor begins trading to the public.' },
 ];
 
 export default function Home() {
@@ -166,8 +166,8 @@ export default function Home() {
                 <img className="facade reopened" src="/media/open.webp" alt="The same fictional Anchor A storefront with a qualifying replacement open on October 21" fetchPriority="high" />
               </div>
               <div className="divider" aria-hidden="true"><span><SplitHorizontal size={21} weight="bold" /></span></div>
-              <span className="plate-tag tag-closed">SEP 3 · ANCHOR CLOSED</span>
-              <span className="plate-tag tag-open">OCT 21 · REPLACEMENT OPEN</span>
+              <span className="plate-tag tag-closed">3 SEP · ANCHOR CLOSED</span>
+              <span className="plate-tag tag-open">21 OCT · REPLACEMENT OPEN</span>
               <input className="comparison-slider" ref={slideInput} type="range" min="0" max="100" step="1" defaultValue="50" aria-label="Compare September closure with October opening" onInput={(event) => showSplit(Number(event.currentTarget.value))} />
             </div>
             <div className="hero-intro">

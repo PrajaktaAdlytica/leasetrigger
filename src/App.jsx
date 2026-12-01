@@ -1,11 +1,14 @@
 import { useEffect, useRef } from 'react';
 import Home from './Home';
+import { FundingArticle, FundingNotice } from './Company';
 import { AboutPage, AnnotatedPage, PlatformPage, PricingPage, ProductPage, UseCasesPage } from './Marketing';
 import { BuyerPage, DemoPage, GovernancePage, IntakePage, PolicyPage, ScorecardPage, SignInPage, SourcesPage } from './Pages';
 import { ButtonLink, SiteFooter, SiteHeader, usePageMotion } from './SiteUI';
 import { products } from './content';
 
 const pages = {
+  '/news': ['News', FundingArticle],
+  '/news/redqueen-fund-investment': ['RedQueen Fund investment', FundingArticle],
   '/platform': ['Platform', PlatformPage],
   '/use-cases': ['Use cases', UseCasesPage],
   '/pricing': ['Pricing', PricingPage],
@@ -45,5 +48,5 @@ export default function App() {
     const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }));
     return () => cancelAnimationFrame(frame);
   }, [path, title]);
-  return <div className="site site-full"><SiteHeader />{path === '/' ? <Home /> : <Detail Page={Page} props={props} />}<SiteFooter /></div>;
+  return <div className="site site-full"><SiteHeader /><FundingNotice />{path === '/' ? <Home /> : <Detail Page={Page} props={props} />}<SiteFooter /></div>;
 }
