@@ -29,7 +29,7 @@ const plates = [
   { number: '03', image: 'open.webp', label: 'The verified opening', source: 'AFC-E-1021', date: '21 October 2026', description: 'The qualifying successor begins trading to the public.' },
 ];
 
-export default function Home() {
+export default function Home({ teamSection }) {
   const root = useRef(null);
   const lenis = useRef(null);
   const manualCompare = useRef(false);
@@ -258,6 +258,7 @@ export default function Home() {
         <HomePricing />
         <HomeFAQ />
         <Closing />
+      {teamSection}
     </main>
   );
 }

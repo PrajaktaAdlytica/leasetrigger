@@ -85,7 +85,7 @@ export function SiteFooter() {
     ['Platform', [{ label: 'Platform overview', href: '/platform' }, ...products.map((product) => ({ label: product.name, href: productUrl(product) }))]],
     ['Evaluate', [{ label: 'Fictional walkthrough', href: '/demo' }, { label: 'Simulated buyer account', href: '/demo/buyer' }, { label: 'Use cases', href: '/use-cases' }, { label: 'Pricing', href: '/pricing' }, pilot]],
     ['Resources', [{ href: '/news', label: 'News' }, ...resources]],
-    ['Company', [{ label: 'About', href: '/about' }, { label: 'Contact', href: '/contact' }, { label: 'Sign in', href: '/sign-in' }, { label: 'Privacy', href: '/privacy' }, { label: 'Terms', href: '/terms' }]],
+    ['Company', [{ label: 'About', href: '/about' }, { label: 'Team', href: '/team/' }, { label: 'Contact', href: '/contact' }, { label: 'Sign in', href: '/sign-in' }, { label: 'Privacy', href: '/privacy' }, { label: 'Terms', href: '/terms' }]],
   ];
   return <footer ref={footer} className="site-footer">
     <div className="footer-main"><div className="footer-brand" data-cinematic="left"><a href="/" aria-label="LeaseTrigger home"><Brand reverse /></a><p>LeaseTrigger helps retail landlords review the lease implications of verified occupancy changes.</p><span>Concept preview · Fictional records</span><CompanyDetails /></div>

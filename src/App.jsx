@@ -1,3 +1,4 @@
+import { HomeTeam, TeamPage } from './Team';
 import { useEffect, useRef } from 'react';
 import Home from './Home';
 import { FundingArticle, FundingNotice } from './Company';
@@ -21,6 +22,7 @@ const pages = {
   '/contact': ['Contact', IntakePage, { mode: 'contact' }],
   '/governance': ['Evidence and governance', GovernancePage],
   '/about': ['About', AboutPage],
+  '/team': ['Team', TeamPage],
   '/sources': ['Sources', SourcesPage],
   '/sign-in': ['Sign in', SignInPage],
   '/privacy': ['Privacy', PolicyPage, { type: 'privacy' }],
@@ -48,5 +50,5 @@ export default function App() {
     const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }));
     return () => cancelAnimationFrame(frame);
   }, [path, title]);
-  return <div className="site site-full"><SiteHeader /><FundingNotice />{path === '/' ? <Home /> : <Detail Page={Page} props={props} />}<SiteFooter /></div>;
+  return <div className="site site-full"><SiteHeader /><FundingNotice />{path === '/' ? <Home teamSection={<HomeTeam />} /> : <Detail Page={Page} props={props} />}<SiteFooter /></div>;
 }
